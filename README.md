@@ -11,6 +11,7 @@ browser and goes through the real login (using a passkey) and consent screen.
 | Adapter | Library | Auth methods | Also tested |
 |---|---|---|---|
 | `js-oauth4webapi` | [oauth4webapi](https://github.com/panva/oauth4webapi) | basic, post, none | discovery, refresh, revoke, introspect, PAR, DPoP, `iss` |
+| `js-openid-client` | [openid-client](https://github.com/panva/openid-client) | basic, post, none | discovery, refresh, revoke, introspect, PAR, DPoP, `iss` |
 | `python-authlib` | [Authlib](https://authlib.org/) (Flask) | basic, post, none | discovery, refresh, revoke, introspect |
 | `go-oauth2` | [golang.org/x/oauth2](https://pkg.go.dev/golang.org/x/oauth2) | basic, post, none | refresh |
 | `java-spring-security` | [Spring Security OAuth2 Client](https://docs.spring.io/spring-security/reference/servlet/oauth2/client/index.html) | basic, post, none | discovery, refresh |
