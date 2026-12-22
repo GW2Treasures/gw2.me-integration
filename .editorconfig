@@ -11,5 +11,5 @@ trim_trailing_whitespace = true
 [*.go]
 indent_style = tab
 
-[{*.py,*.java}]
+[{*.py,*.java,*.cs}]
 indent_size = 4
