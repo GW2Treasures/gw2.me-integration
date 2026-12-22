@@ -28,6 +28,8 @@ export type Capabilities = {
   library: string,
   language: string,
   auth_methods: AuthMethod[],
+  /** Path of the redirect URI, for libraries that don't support a custom path. The default is `/callback` */
+  callback_path?: string,
 } & Record<Feature, boolean>;
 
 export interface Adapter {
@@ -63,7 +65,7 @@ function readCapabilities(name: string): Capabilities {
 
   // fail early, a typo would otherwise silently skip tests
   const fail = (message: string) => { throw new Error(`${file}: ${message}`); };
-  const known = new Set<string>(['library', 'language', 'auth_methods', ...features]);
+  const known = new Set<string>(['library', 'language', 'auth_methods', 'callback_path', ...features]);
 
   for(const key of Object.keys(capabilities)) {
     if(!known.has(key)) { fail(`unknown key "${key}"`); }
@@ -76,6 +78,9 @@ function readCapabilities(name: string): Capabilities {
   }
   if(!Array.isArray(capabilities.auth_methods) || capabilities.auth_methods.length === 0 || !capabilities.auth_methods.every((method) => authMethods.includes(method))) {
     fail(`"auth_methods" has to be a non-empty subset of ${authMethods.join(', ')}`);
+  }
+  if(capabilities.callback_path !== undefined && !/^\/[^?#]+$/.test(capabilities.callback_path)) {
+    fail('"callback_path" has to be a path starting with "/"');
   }
   if(capabilities.auth_methods.includes('none') && !capabilities.pkce) {
     fail('gw2.me requires PKCE for public clients, so auth method "none" needs "pkce"');
@@ -119,7 +124,7 @@ export function getInstances(): Instance[] {
   let port = FIRST_ADAPTER_PORT;
 
   return getSelectedAdapters().flatMap((adapter) => {
-    const { auth_methods, par, dpop } = adapter.capabilities;
+    const { auth_methods, callback_path = '/callback', par, dpop } = adapter.capabilities;
 
     return auth_methods.flatMap((authMethod) => {
       const variants: Variant[] = [
@@ -137,7 +142,7 @@ export function getInstances(): Instance[] {
           adapter, authMethod, variant,
           port: port++,
           url,
-          redirectUri: `${url}/callback`,
+          redirectUri: `${url}${callback_path}`,
         };
       });
     });
