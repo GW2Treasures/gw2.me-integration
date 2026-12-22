@@ -10,6 +10,7 @@ browser and goes through the real login (using a passkey) and consent screen.
 
 | Adapter | Library | Auth methods | Also tested |
 |---|---|---|---|
+| `js-passport` | [passport-oauth2](https://www.passportjs.org/packages/passport-oauth2/) (Express) | post, none | |
 | `js-oauth4webapi` | [oauth4webapi](https://github.com/panva/oauth4webapi) | basic, post, none | discovery, refresh, revoke, introspect, PAR, DPoP, `iss` |
 | `python-authlib` | [Authlib](https://authlib.org/) (Flask) | basic, post, none | discovery, refresh, revoke, introspect |
 | `go-oauth2` | [golang.org/x/oauth2](https://pkg.go.dev/golang.org/x/oauth2) | basic, post, none | refresh |
