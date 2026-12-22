@@ -1,0 +1,16 @@
+{
+  "name": "gw2.me-integration",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "pnpm --filter runner run test",
+    "report": "pnpm --filter runner exec playwright show-report",
+    "typecheck": "pnpm --filter runner run typecheck",
+    "adapters": "node runner/src/list-adapters.ts",
+    "stack:down": "docker compose --project-name gw2me-integration down --volumes --remove-orphans"
+  },
+  "engines": {
+    "node": "^26.8.0"
+  },
+  "packageManager": "pnpm@12.30.1"
+}

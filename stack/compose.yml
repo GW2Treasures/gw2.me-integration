@@ -1,0 +1,57 @@
+# gw2.me, its database and migrations.
+#
+# Networking: every adapter joins the network namespace of `web` (`network_mode: service:web`).
+# That way http://localhost:4100 is gw2.me for all of them, including the browser,
+# so BASE_URL, the issuer, all endpoints and the WebAuthn origin are identical everywhere. See README.md.
+name: gw2me-integration
+
+services:
+  web:
+    image: ghcr.io/gw2treasures/gw2.me/web:${IMAGE_VERSION:-latest}
+    pull_policy: ${IMAGE_PULL_POLICY:-always}
+    environment:
+      DATABASE_URL: postgresql://gw2me:gw2me@database:5432/gw2me?schema=public
+      BASE_URL: http://localhost:4100
+      JWT_SECRET: gw2.me-integration-secret
+      # not 4000, to not confuse it with the dev server of gw2.me
+      PORT: 4100
+      # Next.js binds to $HOSTNAME, which Docker sets to the container id. That would not listen on localhost.
+      HOSTNAME: 0.0.0.0
+    # No ports are published here, nothing on the host needs to access gw2.me or the adapters directly.
+    # The runner adds the port of the browser in `.generated/compose.json` (and all others if KEEP_STACK is set).
+    depends_on:
+      database-migration:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [ CMD, node, -e, "fetch('http://localhost:' + process.env.PORT + '/api/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))" ]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  database-migration:
+    image: ghcr.io/gw2treasures/gw2.me/database-migration:${IMAGE_VERSION:-latest}
+    pull_policy: ${IMAGE_PULL_POLICY:-always}
+    environment:
+      DATABASE_URL: postgresql://gw2me:gw2me@database:5432/gw2me?schema=public
+    depends_on:
+      database:
+        condition: service_healthy
+
+  database:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_USER: gw2me
+      POSTGRES_PASSWORD: gw2me
+      POSTGRES_DB: gw2me
+    # every run starts with an empty database
+    tmpfs:
+    - /var/lib/postgresql
+    # random host port, only used by the seed step
+    ports:
+    - 127.0.0.1::5432
+    healthcheck:
+      # check using TCP, the temporary server during initialization only listens on the socket
+      test: [ CMD, pg_isready, -h, 127.0.0.1, -U, gw2me ]
+      interval: 1s
+      timeout: 5s
+      retries: 30

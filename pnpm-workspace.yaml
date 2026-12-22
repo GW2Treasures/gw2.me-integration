@@ -1,0 +1,5 @@
+# The adapters are intentionally not part of the workspace: every adapter is standalone with its own lockfile.
+packages:
+- runner
+
+updateNotifier: false

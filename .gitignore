@@ -1,0 +1,8 @@
+node_modules/
+.generated/
+runner/test-results/
+runner/playwright-report/
+target/
+.venv/
+__pycache__/
+.DS_Store

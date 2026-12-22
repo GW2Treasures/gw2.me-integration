@@ -1,0 +1,90 @@
+name: Integration
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  schedule:
+  - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      image_version:
+        description: Tag of the gw2.me images (e.g. latest or ci-run-123)
+        default: latest
+  # see "Triggering from gw2.me" in README.md for the payload
+  repository_dispatch:
+    types: [ gw2me-image ]
+
+run-name: ${{ (inputs.image_version || github.event.client_payload.image_version) && format('gw2.me {0}', inputs.image_version || github.event.client_payload.image_version) || '' }}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}-${{ inputs.image_version || github.event.client_payload.image_version }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  IMAGE_VERSION: ${{ inputs.image_version || github.event.client_payload.image_version || 'latest' }}
+
+jobs:
+  prepare:
+    name: Prepare
+    runs-on: ubuntu-26.04
+    outputs:
+      adapters: ${{ steps.adapters.outputs.adapters }}
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: package.json
+        cache: pnpm
+    - run: pnpm install --frozen-lockfile
+    - run: pnpm typecheck
+    - name: List adapters
+      id: adapters
+      run: echo "adapters=$(node runner/src/list-adapters.ts)" >> "$GITHUB_OUTPUT"
+
+  # one job per adapter, so a broken library is visible as its own check and can't affect the others
+  test:
+    name: Test / ${{ matrix.adapter }}
+    needs: prepare
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        adapter: ${{ fromJson(needs.prepare.outputs.adapters) }}
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: package.json
+        cache: pnpm
+    - run: pnpm install --frozen-lockfile
+    - run: pnpm test
+      env:
+        ADAPTERS: ${{ matrix.adapter }}
+    - name: Upload traces and logs
+      if: failure()
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: ${{ matrix.adapter }}
+        path: |
+          runner/test-results
+          runner/playwright-report
+        retention-days: 14
+
+  # single check that can be required by branch protection
+  success:
+    name: Success
+    needs: [ prepare, test ]
+    if: always()
+    runs-on: ubuntu-26.04
+    permissions: {}
+    steps:
+    - run: jq --exit-status 'all(.result == "success")' <<< "$NEEDS"
+      env:
+        NEEDS: ${{ toJson(needs) }}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:best-practices", ":pinAllExceptPeerDependencies"],
+  "ignorePresets": ["security:minimumReleaseAgeNpm"],
+  "addLabels": ["dependencies"],
+  "minimumReleaseAge": "1 day",
+  "packageRules": [
+    {
+      "description": "The tests decide which gw2.me version is used, never pin it",
+      "matchPackageNames": ["ghcr.io/gw2treasures/gw2.me/**"],
+      "enabled": false
+    }, {
+      "description": "Name the adapter in the PR title. Updates are never grouped, so a failing PR points to a single library",
+      "matchFileNames": ["adapters/**"],
+      "addLabels": ["adapter"],
+      "commitMessageSuffix": "({{parentDir}})"
+    }
+  ]
+}

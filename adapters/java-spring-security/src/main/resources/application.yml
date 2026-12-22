@@ -1,0 +1,22 @@
+server:
+  port: ${PORT}
+
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          gw2me:
+            client-id: ${CLIENT_ID}
+            client-secret: ${CLIENT_SECRET:}
+            client-authentication-method: ${AUTH_METHOD}
+            authorization-grant-type: authorization_code
+            redirect-uri: ${REDIRECT_URI}
+            scope: identify
+        provider:
+          gw2me:
+            # uses /.well-known/oauth-authorization-server after OpenID Connect discovery fails
+            issuer-uri: ${GW2ME_URL}
+            # not part of the OAuth metadata
+            user-info-uri: ${GW2ME_URL}/api/user
+            user-name-attribute: sub

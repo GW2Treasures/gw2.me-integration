@@ -1,0 +1,8 @@
+{
+  "name": "js-oauth4webapi",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "oauth4webapi": "3.8.9"
+  }
+}
