@@ -12,6 +12,7 @@ browser and goes through the real login (using a passkey) and consent screen.
 |---|---|---|---|
 | `js-oauth4webapi` | [oauth4webapi](https://github.com/panva/oauth4webapi) | basic, post, none | discovery, refresh, revoke, introspect, PAR, DPoP, `iss` |
 | `python-authlib` | [Authlib](https://authlib.org/) (Flask) | basic, post, none | discovery, refresh, revoke, introspect |
+| `python-requests-oauthlib` | [Requests-OAuthlib](https://requests-oauthlib.readthedocs.io/) (Flask) | basic, post, none | refresh |
 | `go-oauth2` | [golang.org/x/oauth2](https://pkg.go.dev/golang.org/x/oauth2) | basic, post, none | refresh |
 | `java-spring-security` | [Spring Security OAuth2 Client](https://docs.spring.io/spring-security/reference/servlet/oauth2/client/index.html) | basic, post, none | discovery, refresh |
 
