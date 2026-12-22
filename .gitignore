@@ -3,6 +3,7 @@ node_modules/
 runner/test-results/
 runner/playwright-report/
 target/
+vendor/
 .venv/
 __pycache__/
 .DS_Store
