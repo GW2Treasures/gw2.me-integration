@@ -14,6 +14,20 @@
       "matchFileNames": ["adapters/**"],
       "addLabels": ["adapter"],
       "commitMessageSuffix": "({{parentDir}})"
+    }, {
+      "description": "These updates are grouped into a single PR for all adapters, so the title can't name one of them",
+      "matchUpdateTypes": ["pin", "pinDigest", "lockFileMaintenance"],
+      "commitMessageSuffix": ""
+    }, {
+      "description": "The Python version is set by the Docker image",
+      "matchManagers": ["pep621"],
+      "matchDepTypes": ["requires-python"],
+      "enabled": false
+    }, {
+      "description": "ghcr.io has no release timestamps, updates would be held back forever by minimumReleaseAge",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/astral-sh/uv"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
     }
   ]
 }
