@@ -14,6 +14,7 @@ browser and goes through the real login (using a passkey) and consent screen.
 | `python-authlib` | [Authlib](https://authlib.org/) (Flask) | basic, post, none | discovery, refresh, revoke, introspect |
 | `go-oauth2` | [golang.org/x/oauth2](https://pkg.go.dev/golang.org/x/oauth2) | basic, post, none | refresh |
 | `java-spring-security` | [Spring Security OAuth2 Client](https://docs.spring.io/spring-security/reference/servlet/oauth2/client/index.html) | basic, post, none | discovery, refresh |
+| `dotnet-openiddict` | [OpenIddict Client](https://documentation.openiddict.com/) (ASP.NET Core) | basic, post, none | refresh, revoke, introspect, PAR, `iss` |
 
 All adapters use PKCE and test the error cases (canceled by the user, reused code, wrong client secret).
 
