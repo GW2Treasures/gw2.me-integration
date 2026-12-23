@@ -1,0 +1,13 @@
+{
+  "library": "requests-oauthlib",
+  "language": "python",
+  "auth_methods": ["client_secret_basic", "client_secret_post", "none"],
+  "pkce": true,
+  "discovery": false,
+  "refresh": true,
+  "revoke": false,
+  "introspect": false,
+  "par": false,
+  "dpop": false,
+  "iss_check": false
+}
