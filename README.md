@@ -18,6 +18,7 @@ browser and goes through the real login (using a passkey) and consent screen.
 | `go-oauth2` | [golang.org/x/oauth2](https://pkg.go.dev/golang.org/x/oauth2) | basic, post, none | refresh |
 | `rust-oauth2` | [oauth2](https://docs.rs/oauth2) (axum) | basic, post, none | refresh, introspect |
 | `java-spring-security` | [Spring Security OAuth2 Client](https://docs.spring.io/spring-security/reference/servlet/oauth2/client/index.html) | basic, post, none | discovery, refresh |
+| `dotnet-openiddict` | [OpenIddict Client](https://documentation.openiddict.com/) (ASP.NET Core) | basic, post, none | refresh, revoke, introspect, PAR, `iss` |
 | `dotnet-aspnetcore` | [ASP.NET Core OAuth](https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.authentication.oauth) | post | |
 | `ruby-oauth2` | [oauth2](https://github.com/ruby-oauth/oauth2) (Sinatra) | basic, post, none | refresh, revoke |
 | `php-league` | [league/oauth2-client](https://oauth2-client.thephpleague.com/) | basic, post, none | refresh |

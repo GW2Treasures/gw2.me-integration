@@ -1,0 +1,13 @@
+{
+  "library": "OpenIddict.Client",
+  "language": "dotnet",
+  "auth_methods": ["client_secret_basic", "client_secret_post", "none"],
+  "pkce": true,
+  "discovery": false,
+  "refresh": true,
+  "revoke": true,
+  "introspect": true,
+  "par": true,
+  "dpop": false,
+  "iss_check": true
+}
