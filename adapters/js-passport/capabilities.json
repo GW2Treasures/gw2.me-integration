@@ -1,0 +1,13 @@
+{
+  "library": "passport-oauth2",
+  "language": "js",
+  "auth_methods": ["client_secret_post", "none"],
+  "pkce": true,
+  "discovery": false,
+  "refresh": false,
+  "revoke": false,
+  "introspect": false,
+  "par": false,
+  "dpop": false,
+  "iss_check": false
+}
