@@ -22,6 +22,7 @@ browser and goes through the real login (using a passkey) and consent screen.
 | `python-authlib` | [Authlib](https://authlib.org/) (Flask) | basic, post, none | discovery, refresh, revoke, introspect |
 | `python-requests-oauthlib` | [Requests-OAuthlib](https://requests-oauthlib.readthedocs.io/) (Flask) | basic, post, none | refresh |
 | `ruby-oauth2` | [oauth2](https://github.com/ruby-oauth/oauth2) (Sinatra) | basic, post, none | refresh, revoke |
+| `ruby-omniauth-oauth2` | [omniauth-oauth2](https://github.com/omniauth/omniauth-oauth2) (Sinatra) | basic, post, none | |
 | `rust-oauth2` | [oauth2](https://docs.rs/oauth2) (axum) | basic, post, none | refresh, introspect |
 
 All adapters use PKCE and test the error cases (canceled by the user, reused code, wrong client secret).
