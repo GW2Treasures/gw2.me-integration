@@ -10,19 +10,19 @@ browser and goes through the real login (using a passkey) and consent screen.
 
 | Adapter | Library | Auth methods | Also tested |
 |---|---|---|---|
-| `js-passport` | [passport-oauth2](https://www.passportjs.org/packages/passport-oauth2/) (Express) | post, none | |
+| `dotnet-aspnetcore` | [ASP.NET Core OAuth](https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.authentication.oauth) | post | |
+| `dotnet-openiddict` | [OpenIddict Client](https://documentation.openiddict.com/) (ASP.NET Core) | basic, post, none | refresh, revoke, introspect, PAR, `iss` |
+| `go-oauth2` | [golang.org/x/oauth2](https://pkg.go.dev/golang.org/x/oauth2) | basic, post, none | refresh |
+| `java-spring-security` | [Spring Security OAuth2 Client](https://docs.spring.io/spring-security/reference/servlet/oauth2/client/index.html) | basic, post, none | discovery, refresh |
+| `js-authjs` | [Auth.js](https://authjs.dev/) (`@auth/core`, used by NextAuth.js 5) | basic, post, none | |
 | `js-oauth4webapi` | [oauth4webapi](https://github.com/panva/oauth4webapi) | basic, post, none | discovery, refresh, revoke, introspect, PAR, DPoP, `iss` |
 | `js-openid-client` | [openid-client](https://github.com/panva/openid-client) | basic, post, none | discovery, refresh, revoke, introspect, PAR, DPoP, `iss` |
-| `js-authjs` | [Auth.js](https://authjs.dev/) (`@auth/core`, used by NextAuth.js 5) | basic, post, none | |
+| `js-passport` | [passport-oauth2](https://www.passportjs.org/packages/passport-oauth2/) (Express) | post, none | |
+| `php-league` | [league/oauth2-client](https://oauth2-client.thephpleague.com/) | basic, post, none | refresh |
 | `python-authlib` | [Authlib](https://authlib.org/) (Flask) | basic, post, none | discovery, refresh, revoke, introspect |
 | `python-requests-oauthlib` | [Requests-OAuthlib](https://requests-oauthlib.readthedocs.io/) (Flask) | basic, post, none | refresh |
-| `go-oauth2` | [golang.org/x/oauth2](https://pkg.go.dev/golang.org/x/oauth2) | basic, post, none | refresh |
-| `rust-oauth2` | [oauth2](https://docs.rs/oauth2) (axum) | basic, post, none | refresh, introspect |
-| `java-spring-security` | [Spring Security OAuth2 Client](https://docs.spring.io/spring-security/reference/servlet/oauth2/client/index.html) | basic, post, none | discovery, refresh |
-| `dotnet-openiddict` | [OpenIddict Client](https://documentation.openiddict.com/) (ASP.NET Core) | basic, post, none | refresh, revoke, introspect, PAR, `iss` |
-| `dotnet-aspnetcore` | [ASP.NET Core OAuth](https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.authentication.oauth) | post | |
 | `ruby-oauth2` | [oauth2](https://github.com/ruby-oauth/oauth2) (Sinatra) | basic, post, none | refresh, revoke |
-| `php-league` | [league/oauth2-client](https://oauth2-client.thephpleague.com/) | basic, post, none | refresh |
+| `rust-oauth2` | [oauth2](https://docs.rs/oauth2) (axum) | basic, post, none | refresh, introspect |
 
 All adapters use PKCE and test the error cases (canceled by the user, reused code, wrong client secret).
 
@@ -85,6 +85,7 @@ There is nothing to register: the runner, the seed step and CI use every directo
 ADAPTERS=<language>-<library> pnpm test
 ```
 
+- Add it to the table at the top of this file, which is sorted by name.
 - Use the library the way its documentation recommends, and keep everything else as simple as possible.
 - Don't work around incompatibilities silently, finding them is the purpose of this repository.
 - Pin exact versions, so Renovate creates one PR per library update.
