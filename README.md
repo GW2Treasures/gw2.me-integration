@@ -15,6 +15,7 @@ browser and goes through the real login (using a passkey) and consent screen.
 | `go-oauth2` | [golang.org/x/oauth2](https://pkg.go.dev/golang.org/x/oauth2) | basic, post, none | refresh |
 | `java-spring-security` | [Spring Security OAuth2 Client](https://docs.spring.io/spring-security/reference/servlet/oauth2/client/index.html) | basic, post, none | discovery, refresh |
 | `js-authjs` | [Auth.js](https://authjs.dev/) (`@auth/core`, used by NextAuth.js 5) | basic, post, none | |
+| `js-better-auth` | [Better Auth](https://better-auth.com/) (Generic OAuth plugin) | basic, post, none | discovery, refresh |
 | `js-oauth4webapi` | [oauth4webapi](https://github.com/panva/oauth4webapi) | basic, post, none | discovery, refresh, revoke, introspect, PAR, DPoP, `iss` |
 | `js-openid-client` | [openid-client](https://github.com/panva/openid-client) | basic, post, none | discovery, refresh, revoke, introspect, PAR, DPoP, `iss` |
 | `js-passport` | [passport-oauth2](https://www.passportjs.org/packages/passport-oauth2/) (Express) | post, none | |
