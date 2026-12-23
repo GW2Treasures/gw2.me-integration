@@ -1,0 +1,13 @@
+{
+  "library": "openid-client",
+  "language": "js",
+  "auth_methods": ["client_secret_basic", "client_secret_post", "none"],
+  "pkce": true,
+  "discovery": true,
+  "refresh": true,
+  "revoke": true,
+  "introspect": true,
+  "par": true,
+  "dpop": true,
+  "iss_check": true
+}
