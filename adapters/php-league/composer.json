@@ -1,0 +1,8 @@
+{
+  "name": "gw2treasures/php-league",
+  "type": "project",
+  "license": "MIT",
+  "require": {
+    "league/oauth2-client": "2.10.0"
+  }
+}
