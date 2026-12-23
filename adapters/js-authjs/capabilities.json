@@ -1,0 +1,14 @@
+{
+  "library": "@auth/core",
+  "language": "js",
+  "auth_methods": ["client_secret_basic", "client_secret_post", "none"],
+  "callback_path": "/auth/callback/gw2me",
+  "pkce": true,
+  "discovery": false,
+  "refresh": false,
+  "revoke": false,
+  "introspect": false,
+  "par": false,
+  "dpop": false,
+  "iss_check": false
+}

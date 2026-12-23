@@ -5,6 +5,7 @@ runner/playwright-report/
 target/
 bin/
 obj/
+vendor/
 .venv/
 __pycache__/
 .DS_Store
