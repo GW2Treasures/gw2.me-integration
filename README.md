@@ -12,6 +12,7 @@ browser and goes through the real login (using a passkey) and consent screen.
 |---|---|---|---|
 | `js-oauth4webapi` | [oauth4webapi](https://github.com/panva/oauth4webapi) | basic, post, none | discovery, refresh, revoke, introspect, PAR, DPoP, `iss` |
 | `js-openid-client` | [openid-client](https://github.com/panva/openid-client) | basic, post, none | discovery, refresh, revoke, introspect, PAR, DPoP, `iss` |
+| `js-authjs` | [Auth.js](https://authjs.dev/) (`@auth/core`, used by NextAuth.js 5) | basic, post, none | |
 | `python-authlib` | [Authlib](https://authlib.org/) (Flask) | basic, post, none | discovery, refresh, revoke, introspect |
 | `go-oauth2` | [golang.org/x/oauth2](https://pkg.go.dev/golang.org/x/oauth2) | basic, post, none | refresh |
 | `java-spring-security` | [Spring Security OAuth2 Client](https://docs.spring.io/spring-security/reference/servlet/oauth2/client/index.html) | basic, post, none | discovery, refresh |
@@ -92,7 +93,7 @@ The adapter is configured only with environment variables:
 | `CLIENT_ID` | |
 | `CLIENT_SECRET` | Not set if `AUTH_METHOD` is `none` |
 | `AUTH_METHOD` | `client_secret_basic`, `client_secret_post` or `none` |
-| `REDIRECT_URI` | URL of `/callback` |
+| `REDIRECT_URI` | URL of `/callback`, or `callback_path` if it is set |
 | `PORT` | Port to listen on, on all interfaces (`0.0.0.0`) |
 | `USE_PAR` | `true` if the authorization request has to be pushed. Only if `par` is supported |
 | `USE_DPOP` | `true` if DPoP has to be used. Only if `dpop` is supported |
@@ -132,8 +133,9 @@ OAuth error code, such as `access_denied`, `invalid_grant` or `invalid_client`.
 }
 ```
 
-All keys are required. Only set a feature to `true` if the library itself supports it.
+All keys are required, except `callback_path`. Only set a feature to `true` if the library itself supports it.
 
+- `callback_path`: replaces `/callback`. Only use this if the library doesn't support a custom path for the redirect URI.
 - `pkce` is required for the auth method `none`.
 - `discovery`: the library reads `/.well-known/oauth-authorization-server`. This is informational, there is no separate test.
 - `iss_check`: the library rejects a callback with a wrong or missing `iss` parameter (RFC 9207).
