@@ -2,10 +2,4 @@ node_modules/
 .generated/
 runner/test-results/
 runner/playwright-report/
-target/
-bin/
-obj/
-vendor/
-.venv/
-__pycache__/
 .DS_Store
