@@ -17,6 +17,7 @@ browser and goes through the real login (using a passkey) and consent screen.
 | `python-requests-oauthlib` | [Requests-OAuthlib](https://requests-oauthlib.readthedocs.io/) (Flask) | basic, post, none | refresh |
 | `go-oauth2` | [golang.org/x/oauth2](https://pkg.go.dev/golang.org/x/oauth2) | basic, post, none | refresh |
 | `java-spring-security` | [Spring Security OAuth2 Client](https://docs.spring.io/spring-security/reference/servlet/oauth2/client/index.html) | basic, post, none | discovery, refresh |
+| `ruby-oauth2` | [oauth2](https://github.com/ruby-oauth/oauth2) (Sinatra) | basic, post, none | refresh, revoke |
 | `php-league` | [league/oauth2-client](https://oauth2-client.thephpleague.com/) | basic, post, none | refresh |
 
 All adapters use PKCE and test the error cases (canceled by the user, reused code, wrong client secret).
