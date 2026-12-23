@@ -4,7 +4,7 @@
     "net10.0": {
       "OpenIddict.Client.AspNetCore": {
         "type": "Direct",
-        "requested": "[7.10.1, )",
+        "requested": "[7.10.1, 7.10.1]",
         "resolved": "7.10.1",
         "contentHash": "WEL1YNCD1WIZhxzSzvE52mQEyhpkhbQ+lCFYPbLqzv3Kq30JkEtVbkh+2MVT24cjCYJTGvZ02bNCLIAhzbTEog==",
         "dependencies": {
@@ -13,7 +13,7 @@
       },
       "OpenIddict.Client.SystemNetHttp": {
         "type": "Direct",
-        "requested": "[7.10.1, )",
+        "requested": "[7.10.1, 7.10.1]",
         "resolved": "7.10.1",
         "contentHash": "24poVV0HU4I2g0nLrDAZpqyQiVGoOHDJeE+Q9xOhfeuEpdWihare4yERsmmhInTFFarP6tfJuv/tV/Zg7YZL2A==",
         "dependencies": {
