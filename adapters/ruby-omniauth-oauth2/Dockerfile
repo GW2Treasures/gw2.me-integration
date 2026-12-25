@@ -3,7 +3,7 @@ WORKDIR /app
 COPY Gemfile Gemfile.lock ./
 RUN bundle config set --local frozen true && bundle install
 
-FROM ruby:4.0.10-slim@sha256:eaecebca63205af55a09292294e4d2421c20b07ae5ee7192ae6a9c3f7aff07f5
+FROM ruby:4.0.10-slim@sha256:a8dbaa17068941812c9eeee3cfccf8ee4e46ca862eb70edf12659bc261b49f57
 WORKDIR /app
 COPY --from=build /usr/local/bundle /usr/local/bundle
 COPY Gemfile Gemfile.lock app.rb ./
