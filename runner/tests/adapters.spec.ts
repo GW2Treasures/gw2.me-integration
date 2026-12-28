@@ -67,6 +67,9 @@ function defineFlowTests(instance: Instance) {
   const isPublic = authMethod === 'none';
   const isDPoP = variant === 'dpop';
 
+  // gw2.me only issues refresh tokens to public clients if they are bound to a DPoP key
+  const hasRefreshToken = !isPublic || isDPoP;
+
   test('authorization code', async ({ page }) => {
     const flow = new Flow(page, instance);
     await flow.start();
@@ -92,8 +95,7 @@ function defineFlowTests(instance: Instance) {
     });
     expect(status).toBe(200);
 
-    // gw2.me only issues refresh tokens to confidential clients
-    expect(!!body.token?.refresh_token, 'has refresh token').toBe(!isPublic);
+    expect(!!body.token?.refresh_token, 'has refresh token').toBe(hasRefreshToken);
 
     if(isDPoP) {
       await expectTokenIsInvalid(page.request, body.token!.access_token);
@@ -102,7 +104,7 @@ function defineFlowTests(instance: Instance) {
     }
   });
 
-  if(capabilities.refresh && !isPublic) {
+  if(capabilities.refresh && hasRefreshToken) {
     test('refresh', async ({ page }) => {
       const flow = new Flow(page, instance);
       let previous = await flow.complete();
@@ -117,7 +119,8 @@ function defineFlowTests(instance: Instance) {
           expect(await flow.getUserStatus()).toBe(200);
         } else {
           await expectTokenIsValid(page.request, refreshed.access_token, flow.username);
-          await expectTokenIsInvalid(page.request, previous.access_token);
+          // refreshing doesn't invalidate existing access tokens
+          await expectTokenIsValid(page.request, previous.access_token, flow.username);
         }
 
         previous = refreshed;
